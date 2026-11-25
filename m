@@ -1,91 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795604473;
-	b=FTSBJ474UO9DuF7KZzES6fsLZYYSY0NL+ndRLjVGDFJRiBSldaAxzrWnD+yBjQCsob7d
-	 vE2J1pCbIMFSTeBJ/jd6hIBlxXkoiDS4A515ofn8b3nIF4AzNKequRV1BZzOPBdnQM2/j
-	 e4O8a1fBkk+9gKJgh6lyi5p3OpbUc1DthnIso5m245Eg+ftHg/eVmPv7yZ7arXz6gi6tm
-	 U1o2SacpirFmbAP0c8dVYz/VKldFCwjXDPjZ7pDArbFmTIs2kKadli+JezMZHwXki3nbQ
-	 ZMgk1p+Zdb239CfxLCyJ83GHT48n/FybPqqX076G+JYg2Iypa41UOq9uiowgVB3aeaw==
+	t=1795605217;
+	b=gvX2r4DPrlVBZVi6ReOcHzxTrcTMYJFj/7fluZsouYSPCa6RBDfpAUmZj/N7q66yID7B
+	 cOzuo9YKMnXc+0KDvBkUokCDmXDdtrs6beDX764HLIInd2Tz47XQVdhKlV6TpvLX2uRiD
+	 LIQBsoovkiHsua9Fo2Op7avMd+lvuAtjbwOfQmdhziCrSIC7iv6Wh61Hg1+yiMZ1Tp3tX
+	 WzzNEanHC9Wh+Gquu+NOWg0zK8qEFT4KjT+rA3PBeMfPTeDwFraQyPFOCtd2gnVEeq6Fc
+	 7I+xa9A+wvKqV5da3GngwgE14MhOE2hBo+bTTxbtjloZVrq2oQW9zHy2DnMU2qE6Bjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795604473;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795605217;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=Qp7zH8k8lmyjSFuvGzMBH6RecIOHvhDWllVGxxovN6k=;
-	b=bsp6WDe8PVIL1d5d4Oj33mSuP7rG/XXvo9bZez8HPaW5NlESvODTAl3IKPKin6GmcjXq
-	 i1oppTsOIVy6GHziMnq2Ea3vO104WqXhB75Y5Ttkf9T77z3EjTg/kcuFX3TMptM8alxtL
-	 RLCg2HYhiGvoe/Gf9yzEgfTe80SMOsHLxz8A5mcQ16f3n69PMnrSEuhaIIm0hlbZNTlyR
-	 cmhEuXx3zE6+KtDwWlv3iu24TL1aARPvjadeecYhuJfFbEij5n0ktLRmityG+UgOdFL5O
-	 qa24mSkFVw1WpNv1HoOaT2X/eFnSD3ojZ90quyM8t6HXBTbNHJZVJz17a9+hBbU6scA==
+	bh=jltkZMiJ1xaUMEOIKVA7Bn+5rPPcd6XkX0cvBJL/bIk=;
+	b=COpieMfOyo0F1PEgwv/YUFpbEQqZ+enTvNTw2JoF8KU0ZZUuV7mkoCXmaoBjWMYA1Vju
+	 MyclnqPCFBWP4LGFSwy8amURuzRX9ReWSguHZ8/PRRpMvc3ry1g+Y2ZM8XtXNgo25cvZR
+	 Bvf9vNKddvh2nKegB2jtdz4fAjyyBmBnSAap7jTzugrqaZg1jPCwjd4BwRM1Gqzf+41Wd
+	 8nyNNPHbuYHrUKc6R13blP9uO4RmXUv8aWbyjM86xmlVnaMFLJG6xtMaimGsVOY5fx4Ed
+	 /4eUyKNnQ9N/i0Va3Y40H58gv2tQROBjOtAW8Cf67kyxB3cgJiVyV66oJlkw/Tvq5QA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Rubky3RB;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=OiuDg5It;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40F22606A31E
-	for <keys@linux.kernel.org>; Wed, 25 Nov 2026 11:01:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40F22606A31E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7C4D606A339
+	for <keys@linux.kernel.org>; Wed, 25 Nov 2026 11:13:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7C4D606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Rubky3RB
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-491846221ffso4802641f8f.3
-        for <keys@linux.kernel.org>; Wed, 25 Nov 2026 03:01:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=OiuDg5It
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4a3517554f7so51520725e9.2
+        for <keys@linux.kernel.org>; Wed, 25 Nov 2026 03:13:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1795604471; x=1796209271; darn=linux.kernel.org;
+        d=baylibre.com; s=google; t=1795605215; x=1796210015; darn=linux.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Qp7zH8k8lmyjSFuvGzMBH6RecIOHvhDWllVGxxovN6k=;
-        b=Rubky3RBG5wrCOcvbs4to8f60IBcE5EVbcdQnrMYBmsf6cCPkiYhkx1bDXT5RghxQe
-         H/qpUAW3t29Oa6/nsTsUiIEm1E0xA/6dea1vaT1djWZ1PVfPYRrH0J68BGYdPa1s5L7M
-         D4wcihHyDa2p7jRQTdjN1IRPXsFnyFomiGWaGO3qtEJP3+WdZzSraxRdPRNJ3kX72xKv
-         GiDz5QsMBcO/Ya7dT2y3A0q8TdBU8U/v/DZCCWamHMlMiCSWdrkOLMP3tkF8i6rrvuxr
-         IeB8yxUCdDCrU6mS3Kl3XQz5ksHt2EwHhIsSvhRHKCaCJyW8lFhd9g+AxyApvSLyrhmX
-         Gwvg==
+        bh=jltkZMiJ1xaUMEOIKVA7Bn+5rPPcd6XkX0cvBJL/bIk=;
+        b=OiuDg5Itsz1w5YlpgZkoZEfVQhmzFszf9Xf++Gs2hwUUA8fxJxG4FpKJNyOal0Rxm0
+         gGCVLmhHCfDCnxGduvFZ39BBU70i6iLzC7o8jQpau6Gx7WN7N4jExCLYlAJWUy1qC/+H
+         /gOVHzPTorkuI2zIoPanw7w1g9lMNkQJB7rD4rkbrfieBvoRqhYms4zvKZzihAHUmFOr
+         nPCldP8oO1TTZhN4eF6G9M99vI75fL8qgnppXK60iLBGTbmV9ePjtlwewlNwYhabiQ/z
+         u3Ix8s7XIzakg53dC1NnjRS+WGVMtUtqz9mgYFU67bpuUimts6SY64UApO7v9b9nj9ur
+         Dzng==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795604471; x=1796209271;
+        d=1e100.net; s=20260707; t=1795605215; x=1796210015;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Qp7zH8k8lmyjSFuvGzMBH6RecIOHvhDWllVGxxovN6k=;
-        b=Qj6/+91n3GlqR86WB1D4TYOJpg2FrvANTObFANrMsAD3n+2ZkMSLK7FNbgn0K381d8
-         BNRY9nC852TT2KOFHpUdOZ8YBl2nqkkKE4frxAep1DnXjbrwuMn+mW7ElTAG0CKzjd71
-         IJGOGBgUijvsiGm52Wyfk9tAVqS6mqe1C551J1tweMX1NL4JsFiAeSrSbSPlj09EfL1P
-         46CI++oKtvqltVsyN+nS8WAzbaw8yv+JWhozhkT3ZOaD6FYdE4R2Z3c3Exw8jSK5wDua
-         JJunAM37nDw9rjkJh6BD2xlITR62VbqmT2ucI+sUYjcNq38gkfRhAC4XgXCk6aXOBZjl
-         /IBg==
-X-Gm-Message-State: APuU4Z/PXDXyTqB7nNlpTaZcJPBMWXqVhfYYWeErm4LsJ6S2AT33LOwu
-	n9B1j30TqIpEsBytTwz0aO+X8BAXhDgAQrUsu6Puu+nEg8+WUeKBAAp6AMibM/V38vI=
-X-Gm-Gg: AZFdTZc12/4lTYKooLoYpEraRSoO0pshl09nfOpa7Ale8gm5VrUC7x9wvUP47swF16i
-	t9sWFWzDQTKSQ3SeaFscUgYXWhw0Ntl9ZkpZkh1LbegavhZbxRJxW/P3ACYZPxzZFLsf6WPc/VU
-	/OohDhfhoIrHEWSOnxhksAECMymDZKqUf0ZCvoWHqkBOn7iOrupGGXGOa5ZzLtObenFD8POmXIE
-	dEZ/WgOoo19oKEhs6Bc1O4so72xd6m2mrGP2bjZaFnXeliXAbUNOZJxaX7PWLryCCh4lAa9b8lj
-	MTF4dWzTNQrLgr9zDD1H/7yLf8xxi+gBLW+dB+0mYTq7KwSMowWnVaVv05IaMORWGK6cbujsKwG
-	UqfAarj6SDuJs6QK+zTBdcI1PfyyQVhXd5HfDYDzqhrI7TIVH5PNVPtr+jhN0MDYoY1XqRz++J3
-	8Zmy+GW2UIfQm5p6nHA2hJAg7rKswD6unQXIuj/1T57niSiV7PYmCB1hJO8WW7v7ccEFGFsmRay
-	RqEkAA3lZMjgPIToteh6jlzp+LGIuW/Y3Yc715OFI2+plowkur3z15IQW6a03CUXbZBS0ftyE42
-	ph1b7mfke2n2T3OrxecTVSdrQO6MfhIKBwnmW7REVQMnirtAv24I0gAYFqbu4mNdnOgnkqDVRGJ
-	PgYKoNTGBT13RYrhA
-X-Received: by 2002:a05:6000:4b17:b0:48e:f47:273c with SMTP id ffacd0b85a97d-4abaac57a40mr33589951f8f.8.1795604464943;
-        Wed, 25 Nov 2026 03:01:04 -0800 (PST)
+        bh=jltkZMiJ1xaUMEOIKVA7Bn+5rPPcd6XkX0cvBJL/bIk=;
+        b=izziPmWuE8tEd9eNp1Xir4dgdUJjU4CRcJuEWlhfBd8b4oIcZDMhHTX2Mk1tb0QpPK
+         EX/a84ZjZGxY100CsVY2r68tBsLCHo5/0UA6WZdRLw/yN4edTrSAoAADX5Rb8QFn0xMk
+         wkLPo9Kfn3iylqtb0eG3ThImkvfsDBhdweEZXwQLh4JVXmyJas55zEmRGebPmvQ5U48b
+         bkxdBw54FvV6LG1ChyOqBlAdfuIL8Kjo+3zBM2ejfb92nGX8E3BpJjnIJuKhISJJGkmF
+         YP/jpTffSIUo4HCtunFCd3QaTPbZTrOTIgpYJz73F3jpCJrG74n27KZ6+kj2bBiP+pri
+         UOow==
+X-Gm-Message-State: APuU4Z/+nJhg/GggVRh2rINIeOe4ZHWE6iiH9k3PBcE0Juh51jPRkqpK
+	O2LH0oCTfWqD+5nLdW1d56JCOC6C/9lY8s1PiZu0vP9sEQf5PQnz9Sx3/zfy2OChRyiOT82U62+
+	LqtDN
+X-Gm-Gg: AZFdTZfxcKEVNwjaEGzepw9ksKIjFI0/iBvTUAtbEmDTmd/Ga0clkB3S+T/V02rZgGp
+	vQp8DYVfQh+KDvPsqY2JmXpZfs2fWQ0dU4pVRQvXGiKiZwjm06KxGG+kDIoRjIoI2wsLUe9S4wj
+	QA+PhXNQ5pLHqVLa+FcYm//1Rz3+GPmzc0s6yd3+FLR+tEfhFVaOdLnkREnlY/7/ZJW9/fFJ3dC
+	6PZ/gCUtOwOxMKpOzROVyxGcHFmjqOKCZpBSiSJnchTK21RgGYREXzG2hTQhGFgrKRkNV8EuvhR
+	EshHtfLxgRC1hpL3M3inMs41hmazgDh6LO37RoWi/nB8JVHh0zriyS+ZDIGyUCH2A2GSMlSQCeZ
+	Z5AAAMD5D93x/nM8wnIZ3sydZFNBWLIvF4Ky4uD3VcMKCeyzxW/WRONnHPALbUrR11+XHIZWov4
+	ENY9pNPF+2bDc/+rXvzKPXjnIpqnPCxAtDFY0B2ELpTJtzDNakqKRwk5e0nC7SF7hrOtem3dvKf
+	+NRltMgp3tQgHxJiiyLU/XjWDOoGU8aCwu9qaMiXXVvpV5mcHMY9FTVg2HT/HfiYROIDqAI4B2p
+	K1yY0L9EN3K53RbvgR9WnxerVSc14Wfllto5PPMk04dC5dZ/5b7JKHXUXXSsKmX/LW5j131W5lH
+	m9iV7UskCwtSzuzTK
+X-Received: by 2002:a05:600c:3103:b0:4bb:69d8:3e92 with SMTP id 5b1f17b1804b1-4bb8881f095mr364726005e9.29.1795605215077;
+        Wed, 25 Nov 2026 03:13:35 -0800 (PST)
 Received: from localhost (p200300f65f19a9043ef7230869dfba63.dip0.t-ipconnect.de. [2003:f6:5f19:a904:3ef7:2308:69df:ba63])
-        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4ab6a67fe48sm30769958f8f.23.2026.11.25.03.01.02
+        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4ab6b2052c8sm33774975f8f.41.2026.11.25.03.13.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 25 Nov 2026 03:01:02 -0800 (PST)
-Date: Wed, 25 Nov 2026 12:01:01 +0100
+        Wed, 25 Nov 2026 03:13:34 -0800 (PST)
+Date: Wed, 25 Nov 2026 12:13:32 +0100
 From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Konstantin Ryabitsev <konstantin@linuxfoundation.org>
-Cc: keys@linux.kernel.org, khilman@baylibre.com
-Subject: Re: resigned keys from 5937189AD3FBC665
-Message-ID: <awa-1aMYwCKjIVLF@monoceros>
-References: <8aa047e28af3c8d18f3d324cceccdee1@baylibre.com>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Cc: keys@linux.kernel.org
+Subject: Re: New Key - Loic Poulain
+Message-ID: <awbAcbfdzc_LUqQY@monoceros>
+References: <CAFEp6-1ZOr_ULkMyikjrUKLsJwcZS3-o09De00AEphEPCyd=YA@mail.gmail.com>
 X-Mailing-List: keys@linux.kernel.org
 List-Id: <keys.linux.kernel.org>
 List-Post: <mailto:keys@linux.kernel.org>
@@ -96,55 +97,47 @@ List-Owner: <mailto:keys+owner@linux.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="ysm6m3rlwksobjrt"
+	protocol="application/pgp-signature"; boundary="7he4mwve4br5dzoa"
 Content-Disposition: inline
-In-Reply-To: <8aa047e28af3c8d18f3d324cceccdee1@baylibre.com>
+In-Reply-To: <CAFEp6-1ZOr_ULkMyikjrUKLsJwcZS3-o09De00AEphEPCyd=YA@mail.gmail.com>
 
 
---ysm6m3rlwksobjrt
+--7he4mwve4br5dzoa
 Content-Type: text/plain; protected-headers=v1; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-Subject: Re: resigned keys from 5937189AD3FBC665
+Subject: Re: New Key - Loic Poulain
 MIME-Version: 1.0
 
-On Fri, Nov 20, 2026 at 12:19:57PM -0800, khilman@baylibre.com wrote:
-> -----BEGIN PGP PUBLIC KEY BLOCK-----
->=20
-> mQINBE6LPQUBEADlQn5iVghJdBMdwhE74rHRHlErZLJ33Kl8ON3D8aErN/nD27K/
-> pOuXsepPo1nzgBYSZdGBktCGf62MKbJ9ksXF6M6ZrUd5S1yKypx21sHk+zzOGjN0
-> dKbcEZU3d/A8RrDnJjrvkHUHnPOSZfz65wcyc3AGPjsn11fECspMtpoEevM/tMwg
-> [...]
-> fF0hS5GzT6dYtj0Ci7+8LUsB2VoayhNXMnaBfh+QpAhaFfRZWTjUFIV4MpDdFDam
-> e7PB50s73gF/pfQbjw5Wxtes/0FnqydfId95s+eej+17ldGplMv1ok7K0H/WJSdr
-> 7UwDAHEYU++p4RRTJP6DHWXcByVlpNQ4SSAiivmWiwOt490+AQ=3D=3D
-> =3DTcfS
-> -----END PGP PUBLIC KEY BLOCK-----
+hello,
 
-That key block was imported into the pgpkeys repo with commit
-4a0350f67e785c72894ebe7563591239fd4be74f. Looking at that it also adds
-various signatures by folks !=3D Kevin. Is that expected? Being pretty
-sure that Kevin used scripts/resign-modern-hash.py, I wonder if that
-should better reduce the exported changes to not add burden to the
-reviewability of these changes (that are already hard to inspect
-anyhow).
+On Mon, Nov 23, 2026 at 10:22:22AM +0100, Loic Poulain wrote:
+> Hello,
+>=20
+> Could you please add my key into the kernel keyring (BFDF7094AC50A7FF)?
+>=20
+> The same has also been uploaded to keys.openpgp.org
+
+FTR: Konstantin already imported the certificate from the submission
+without Subject. There are no changes in this submission compared to the
+previous one.
 
 Best regards
 Uwe
 
---ysm6m3rlwksobjrt
+--7he4mwve4br5dzoa
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsGv+cACgkQj4D7WH0S
-/k6o1Qf/bIvl6LsOndf1Ri1mF+zKW63aJhEbM2FU6GssMkezWHg7esvHWqMkhMo8
-7Wp2GRycgx0CAUTBrho5EqhDvwexks2lSQvu+5FPHOySLcFiMI1cn6u/G6ExNP1C
-pM/40C5sQr1Kxpu7kaqp4EaOVAed1jAPRxdikHFHy+6W6CDGCILNvLOsHq8CDdw1
-7S1cgyiYx5xs0/gZgGvNqdSCCUyBBHawdlZ0hGhOutzmyTsMg1K3v1BmTP8nCWOo
-OijAGlogNyfewfKZ53bZacnJJMo4NwTV/Eu6Be75mHF3zEYGdYhtXpYts0UCAG09
-0Y5BX0+TCUTMZG3EJ7MD0e327A24ng==
-=j9bg
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsGwtgACgkQj4D7WH0S
+/k7jkgf+KRuY5t/9Yf5jmWS8+TkBMC5wHYhSX4Ky0KHyotTIm2sR5iIadtsbJkXC
+FR5TY8QKgbBpnXARyLnfNUJpP/rV3JND8Og0GIzBXH1hF+w1bveTA+jQ6Yn1X8Oh
+BSBDU19M7qBCn19y311fiixo+mvfOQj4Rt2mVZgLY6hPGjzv2Tel6C3Z4wSQqsLA
+D/INJJdQj3zkbkET0JRxAEo3Rpe3m8yST3hx7bT17Z1aCA12bG+JzZWJktoSwL3E
+mQmtXvNXwEi9Xkfi+4PmYhXbGn8ufhQW8WsxIH/tw8iVr1sM89pU3YGotoI8+mEw
+IX3xswiPyZk+y4pDPDBDCdtwwCZtHA==
+=ogNS
 -----END PGP SIGNATURE-----
 
---ysm6m3rlwksobjrt--
+--7he4mwve4br5dzoa--
