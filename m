@@ -1,52 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797638778;
-	b=spLq6qtcDAMJOcwKzHQW0l7Ce9fJjbGBXvo3Fx4JepgioTCM86QBcJZ7bPm0zaGBptYJ
-	 q2e9xpDNMemwsRIP2D+mfGDcm3HDcqcdhcabF57O7pzLfwxhshmdvrFpDp1IzCSfuGi2C
-	 025pm4VzC2MhCGbwRzUkLkTRbyik9o6ie/dw3mJkWYubQUz+vdPaGka8GLdIBTc+h0rN+
-	 /7UjR0reilFD94j5Kb5vcGEGrnRFmyq2wUJ+LeFiMpyagtOxfjhTwqA8Zp4W28nSjyMFc
-	 S1QjtWrOya3Vob7kAi3Ck0FKX6UJhq2+o1ti+qtfB5fOgrA49pJgVG5fX5KdaospLVA==
+	t=1797684444;
+	b=oz9q9t5lwgNykDTNgv2XArqDWHy5eg6JpyoTWejpfj0Sa+fbZY+Y0lkfNgqUfQrCY75v
+	 p9LUYEO7LINQdYxQlSLSBEw8uXOxchCOULjt4lJFKMDyG0RBSOofl7Im8QmZyHCVtnFGU
+	 aASA3E55HiYyw1hcgjBCdXv3vE8GY7/cQCQs1GTUthc+2z2P1y2CT0+BrIpeDVt614Id1
+	 w0kBNvVCW8GYQxzxDSYub7nCMGpGnsVNIxtXgddKtEq00SHRqfmtFvSBX3Z9+6CyGfZAq
+	 Bvi3UWRAd1R3d1Z9tNBgoPHTrybw00r0VFEuT3LiL4Hz4BufFlSu/LE9eTEssZOB1ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797638778;
-	h=Received:DKIM-Signature:Received:Date:From:To:Subject:Message-ID:
-	 Reply-To:MIME-Version:Content-Type:Content-Disposition;
-	bh=4Td521Q0bUuJQrfw/HSnj/ozFyhwzafFvpcm6NTGja0=;
-	b=xI4gX/rL1puirRJnb3fho3eqYGAmFKJAlQY+dlvJiZ3vxQa3alZsQrK6WSvpz1bBqXnq
-	 GOpJ5HD4DeurME30kcfMf57bE8PgltPyz5ot1FxZJwqJNEFu+tS4JgoYwZ29oVvDZcTLf
-	 t3LapDEh+YPS5zORBDCqcoyIJzicWb0R1BkFOt1hcmVl1dGlIHAov1Lvt7qipkRheG9WF
-	 GeFhiNNE3J8zA1i459fas+WVKbPnTRfqK21emUjy/V7GL9rXTKDO/0fsN0MVAg7UKZR88
-	 fYjeo255bndnKL1N6o/1SuRD1BvHrtYXHzMQExMmbirUXtSCLOstzi4BHn+lhsQkS+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797684444;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=a4R8R6ey9rkTTah6NkbUo0FBFnMpZnMu4RAA5Pa7wI8=;
+	b=IFtfR0ax587m0Cxy7N2by+yYOJHZmvC8mTTLJXtP12P1WP8bAomCK/FCJq+6rqAbcSPv
+	 cKAcJtoTOEoilsaFDMHl688pc/OUUvj4Uc2a5fojMAMpcaayL+bNMcK3umL2k49Kl0WHF
+	 hbaFNUPUckAwgwQ6W2OrOtk1RnhwNEFw4mv2jEFm8frr1fFFD/FYTLv2tTsV5aNF9RbwF
+	 ZIada1zQebYxECBQHDvFY3V8z9tQwlbQn3c91JzbNugedrkFZ9lCWzCIqF684xuldA3YC
+	 u9klnpJuPyXmwqCTXqlmKBZBrQbLradqf7dArhhltms42wQB4EGRat1/47+CsRQF9zA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DPvP9Xa5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=PnzleNrO;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 829A5606A32D
-	for <keys@linux.kernel.org>; Sat, 19 Dec 2026 00:06:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB0B2606A32F
+	for <keys@linux.kernel.org>; Sat, 19 Dec 2026 12:47:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB0B2606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DPvP9Xa5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28C0F1F000D9
-	for <keys@linux.kernel.org>; Sat, 19 Dec 2026 00:06:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797638778;
-	bh=4Td521Q0bUuJQrfw/HSnj/ozFyhwzafFvpcm6NTGja0=;
-	h=Date:From:To:Subject:Reply-To;
-	b=DPvP9Xa5jmlB5GQc0+X39YoTF2wts3hUX51RR7YZosM2Qp9JdO9DoXhBxz1t8boF+
-	 BBipFbKI0Eux+4vh6PKUVQcB1/7dysxHO2dla0jkxTx4uNiyjzrDiE6xTt8MPmU7XW
-	 4TTS2WSCkfYtE31urgALRcfgrKSRpPFbEDpytoYndv74kG/GmYeFWjeKmV8dlDl5D3
-	 iiNqIbdVQJ7GGi1HMtUP3J8Ubr5uhkFYbsv1hkka2zQavKB/Lrq0x1Oa3DqtfueOA+
-	 uXotIjRwwQ2idkp6KZPcEWhVQOZc0ZVccq3/Cn+PM9nI6RCRcDNJZPXl+cjunGcOZs
-	 2gDEJXDAyTnNg==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id D3F63CE1207; Fri, 18 Dec 2026 16:06:17 -0800 (PST)
-Date: Fri, 18 Dec 2026 16:06:17 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: keys@linux.kernel.org
-Subject: Paul E. McKenney <paulmck@kernel.org>
-Message-ID: <84c3302e-10d2-498a-8925-6baf0e6b9dfd@paulmck-laptop>
-Reply-To: paulmck@kernel.org
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=PnzleNrO
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bdb38d83adso1689955e9.3
+        for <keys@linux.kernel.org>; Sat, 19 Dec 2026 04:47:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797684442; x=1798289242; darn=linux.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=a4R8R6ey9rkTTah6NkbUo0FBFnMpZnMu4RAA5Pa7wI8=;
+        b=PnzleNrOHADz+9yeAhpXWQgLX+bcUBz6UJz4y0/ITZpn5y5YGIZBNIZjcUsvS4BfHz
+         +F0+zRIxq+DNpD14IxMN3iF3VXVZNFA8CdoewD7JLeaPM/OetrKvI3AgtIGT2IOipMLS
+         rYx8+VpLqxe4dAOUMCRKCPGCnV6vTpOY2qe/QqA8C83QLAk2WejZa8xqMzYdZPzL0snA
+         5iPZEb5KMUsOwL0mZEtle7FbLNyt1ijd+TVbi4TaNm0+lR6e5skDQ3NlW9aPXlfXwl1A
+         iDQUbpa4/9+NJfMSSyBuC2YwGFuy3wwPC5XfryJ+2XgL0tasGKRpAdt29+/rEZiMoCdt
+         YiuQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797684442; x=1798289242;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=a4R8R6ey9rkTTah6NkbUo0FBFnMpZnMu4RAA5Pa7wI8=;
+        b=sI346ZaoH8v4AuPLqUbYfvlF9ZhefCyDzHp7DReVyCq3cb4dAnPuzUhhcn1e+xkgcp
+         8Q77SckWzLGHfwkhVD8UatFmyU1jpfkXdP5z2/YSJuVoMlvBJfwq3AM4vF3rNAjChz+V
+         SCqFPjJXx9yjIwilgIcahM/ex1IPnubEzwg2TAF12EvbmBx+6dUoy2UUnB1aLbSs3wtn
+         CPzuRtYFiOTmkMlqCz3yaUKngKOusQGQNBg93zug36UmkdNP+Em3RIAm1VAQeOUdRJOc
+         WOdpYpIiVwucyOb3esPDq+F42PI1y5NSSv9UUfVpYl8XIJjOsb3gMBs0f08t7qiMSaXa
+         AiIw==
+X-Gm-Message-State: AB4q+uGWT+i4vR4ru5hTeB2sKRnvB5iWuQsGTYpeOlXrF4nXFG8ShC9s
+	RJEE9wqAq+uCssEExsm4H2ZbU/f41lOzQW1dv7Sw0l+6zMG7dVvYAa/R9IhOAAvpAIsVXbirVeA
+	4AJ60GIE=
+X-Gm-Gg: AZFdTZcIalyCNC1hcOoz6ShdAZwc8siHNHzm/zfcZ5+GoT5lPvKwvW6DQ2tsm3JyYqp
+	/cKfwjj6X1+RglnyCuKX2FfIRyY09fQZcHXUMzLdM2Z3CSOaLC3H2/09mTepf1zmJVNL0feinbL
+	0/xRkEWjfZXA+QkF9qvDs2dQQvZZPgVeJuKcFMe5LaWcWR3cuSsru3BCrgy5+AlsXJ8QjsyHNV/
+	Q5y1cIpkWotMNTNYd2CZlWVxXNRHxJdli0jnXmu2IDQDlWMgksSIAxUmOVsTN4FJt/U/w9iZ1Rm
+	3jqGmqyRIGM77ePXkQijCXyN3NgY8ZnwljhZTFeqS80uoqDiW/UByZ1glhpal1h2e08LXKRGSmJ
+	fEdqzb0OMq2COmzRq2gOfQDq5BZ9/677JKZJvZGWYQpMPXjSePvbECBTZ2se0nHotdzduGkRJ00
+	v4vYRcIJP105/N+Ow01IH2iPNTi2Qy8qYy0OGMOafH3xx8EdJ/UgngqwRK5oxE7GJIg38EXB3Bl
+	Mbo3hYtN7mkUILmcBi5TMmPqxToNyfOJbqOrRr0xwQE3yh5ruj0E+AadeN0f4yojlGnaUcPj83O
+	sCA6nqWdApnSNbINPfPyNG4zYLjhAHqheKQj6ZyoPBMMpjdVkg1KbZM=
+X-Received: by 2002:a05:600c:8b86:b0:4bb:be79:2d with SMTP id 5b1f17b1804b1-4bdb2556b21mr25311075e9.12.1797684441766;
+        Sat, 19 Dec 2026 04:47:21 -0800 (PST)
+Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb4676bd7sm13556595e9.4.2026.12.19.04.47.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 04:47:20 -0800 (PST)
+Date: Sat, 19 Dec 2026 13:47:18 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: "Paul E. McKenney" <paulmck@kernel.org>
+Cc: keys@linux.kernel.org
+Subject: Re: Paul E. McKenney <paulmck@kernel.org>
+Message-ID: <ayZ8a40cEfts8xLU@monoceros>
+References: <84c3302e-10d2-498a-8925-6baf0e6b9dfd@paulmck-laptop>
 X-Mailing-List: keys@linux.kernel.org
 List-Id: <keys.linux.kernel.org>
 List-Post: <mailto:keys@linux.kernel.org>
@@ -56,97 +95,52 @@ List-Unsubscribe: <mailto:keys+unsubscribe@linux.kernel.org>
 List-Owner: <mailto:keys+owner@linux.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="i6fqio543ln5r2yx"
 Content-Disposition: inline
+In-Reply-To: <84c3302e-10d2-498a-8925-6baf0e6b9dfd@paulmck-laptop>
 
------BEGIN PGP PUBLIC KEY BLOCK-----
 
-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
-=pH0V
------END PGP PUBLIC KEY BLOCK-----
+--i6fqio543ln5r2yx
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: Paul E. McKenney <paulmck@kernel.org>
+MIME-Version: 1.0
+
+Hello,
+
+On Fri, Dec 18, 2026 at 04:06:17PM -0800, Paul E. McKenney wrote:
+> -----BEGIN PGP PUBLIC KEY BLOCK-----
+>=20
+> mQINBE6MgUoBEACglRBHAqk9CBKc10C0KUhRte+TE/CN9m8MoXUOuDf5VpTglSxv
+> DbFSMXZf/CevwwHMMqccPX/VpzrE1HO1HNDcvWuiTZA/L+FvY01vNt+RTrRaDX5x
+> [...]
+> 1wL2v1Pg+ifIeQdJYG/c8me/NWi81CI+kJ6JRWPNt92aQ0dH7Ur2lEqdjYd0Bu/k
+> lzlkXJBq4yGWoZneYW/xv/WiThDbpCM5uLvosNbqYfgEx7e6g6IJtHHnMM24ZU0H
+> RyJhVSF6f94tcXOw9vPjO0Jt62ZYoadM5zgCw1xuJrnA3f4AGvM=3D
+> =3DpH0V
+> -----END PGP PUBLIC KEY BLOCK-----
+
+importing brings three new UIDs and new bindings for the existing
+subkeys and UIDs using SHA512 instead of SHA1. That's great!
+
+Best regards
+Uwe
+
+--i6fqio543ln5r2yx
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsmfNQACgkQj4D7WH0S
+/k4j0wf/fbAuDdcsIYDzr199INnWfdFjccGxtJjdr+ySOXVDpjjwZsQQOg6GrgWn
+rivrAOFh+lvBfbbDRhCDNApCoLJ3DSROTrlSE8qbc8q+KNlJSnQCY68fQrAu/B4h
+VhK0CM6Ca7e/3vVL1CjrP+v3uGsYoj/lMIRG/8uxtCkv+XIWIZiH2t3grmjLKWT7
+ye3Nm58SercYJDUTMSIEhp/hj8WJJtUj6M9IuTs9dncYod7e0Fx5I4dLi0nfhiSq
+MjcOWH/01aJVVxeDucHILkpj9S0z+vY2HOOi3hr0gqKGikGB5eStQICDy2H792zO
+RRs/0/seZum8R/7prQMSQnINEkzE3g==
+=UUdr
+-----END PGP SIGNATURE-----
+
+--i6fqio543ln5r2yx--
