@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797609702;
-	b=Tppa8fvhfKS1cadYQY4HWtcLihQ4nljQWKxdYigQ78EoG4a3xfLxznrRZwrscoxxx9AI
-	 PWJd7fXcCIK64tgNGYKZagXrQ4EdMtduXQyWvwUJd1bpap4J4Z62BOGtalAplCbGMhnnF
-	 P3q8jnjLHJwJCwN9VcNmrZn/mkP0M9cJqKZ4uwH/vIisW0pV1u0VKaa2oJr9OjIC/lAa6
-	 Q+DpWaZ+hoJFps5FckCUPRMkeQjWiIUu64U7Ek9Iags79nEMvcGOgTezEmJhpWDozulVV
-	 C6p3QMrvVp3bctx12LB4IOCPR6QuFzXmkMdLXAGvBWB3fbSBphfC+X3QgDxlEXj1tNw==
+	t=1797638778;
+	b=spLq6qtcDAMJOcwKzHQW0l7Ce9fJjbGBXvo3Fx4JepgioTCM86QBcJZ7bPm0zaGBptYJ
+	 q2e9xpDNMemwsRIP2D+mfGDcm3HDcqcdhcabF57O7pzLfwxhshmdvrFpDp1IzCSfuGi2C
+	 025pm4VzC2MhCGbwRzUkLkTRbyik9o6ie/dw3mJkWYubQUz+vdPaGka8GLdIBTc+h0rN+
+	 /7UjR0reilFD94j5Kb5vcGEGrnRFmyq2wUJ+LeFiMpyagtOxfjhTwqA8Zp4W28nSjyMFc
+	 S1QjtWrOya3Vob7kAi3Ck0FKX6UJhq2+o1ti+qtfB5fOgrA49pJgVG5fX5KdaospLVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797609702;
-	h=Received:Delivered-To:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=6zUyRGpj6XdbA15K/wuwe3XByb94C2qF4M47NbzjhlU=;
-	b=5hsilQvJPiUrHDpzxUuIC84ukqmjXOups81NgHV5naW2nXaNd34r2m0ltEB75002sfJl
-	 zQfpNwjAxxHg0iK/PJVdRv7sZ6nbKRYMIr+z+8PHzTtTQnYCkgYhUrBFxsor7vVGKiJYn
-	 TDreg/Qdo7Kw9h7YjcjG/pZwXjDJ5Ewb6YSRG0Kbvlv8G6DRY9Ah/t/7y+Ij1J5TrOxs+
-	 XmeBQNsKvyTMr2eaEMvwvcDTPSYiisrNoSNgwnQKcRO3nljGODUafTRMEqHGUZnXCQGc1
-	 0045WLEd8Q55hmiPQQfRQdXe5Tmka36lpbunRR/Bsg7Uv6x94cey8wOHrFz5VvhTvqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797638778;
+	h=Received:DKIM-Signature:Received:Date:From:To:Subject:Message-ID:
+	 Reply-To:MIME-Version:Content-Type:Content-Disposition;
+	bh=4Td521Q0bUuJQrfw/HSnj/ozFyhwzafFvpcm6NTGja0=;
+	b=xI4gX/rL1puirRJnb3fho3eqYGAmFKJAlQY+dlvJiZ3vxQa3alZsQrK6WSvpz1bBqXnq
+	 GOpJ5HD4DeurME30kcfMf57bE8PgltPyz5ot1FxZJwqJNEFu+tS4JgoYwZ29oVvDZcTLf
+	 t3LapDEh+YPS5zORBDCqcoyIJzicWb0R1BkFOt1hcmVl1dGlIHAov1Lvt7qipkRheG9WF
+	 GeFhiNNE3J8zA1i459fas+WVKbPnTRfqK21emUjy/V7GL9rXTKDO/0fsN0MVAg7UKZR88
+	 fYjeo255bndnKL1N6o/1SuRD1BvHrtYXHzMQExMmbirUXtSCLOstzi4BHn+lhsQkS+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZroZOjM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DPvP9Xa5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13BCC606A32D
-	for <keys@linux.kernel.org>; Fri, 18 Dec 2026 16:01:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 829A5606A32D
+	for <keys@linux.kernel.org>; Sat, 19 Dec 2026 00:06:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZroZOjM
-Received: by smtp.kernel.org (Postfix)
-	id EEE541F000DD; Fri, 18 Dec 2026 16:01:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 877071F000DB;
-	Fri, 18 Dec 2026 16:01:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DPvP9Xa5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28C0F1F000D9
+	for <keys@linux.kernel.org>; Sat, 19 Dec 2026 00:06:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797609701;
-	bh=6zUyRGpj6XdbA15K/wuwe3XByb94C2qF4M47NbzjhlU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NZroZOjMTK4yCaW8iBZl10wSfmKQ8McBH/xvVdKlDwXonYjFbtA40i1Ot3xTiKa2i
-	 ekQKb1yYw3xDdwiketufVlVtmbM3AFQLVBvM+0DE4uipxKszZnuIRgs9a37aOezrNT
-	 qMHvFlqizPcyB6HTTpHG1xr7e4GjgrlUnU31QEzFcNeIoXZxzGQhPDjpUuFMk5wj9J
-	 EivGwiZVX0Fr/S+OpbcQjWYtaTg8qVLWEP+SbqraG5qSoU7SjMOVBccY9ebyg+tkAL
-	 nT4t5kafckbSTtxoBIyF+POwGkh1VQWgWM9N19FjYiO0wL+vQWKv4EnChvfQUv+TVr
-	 XLFkAFqS5lqjQ==
-Date: Fri, 18 Dec 2026 16:01:40 +0000
-From: Konstantin Ryabitsev <mricon@kernel.org>
-To: Greentime Hu <green.hu@gmail.com>
-Cc: keys@kernel.org
-Subject: Re: Update key for Greentime
-Message-ID: <20261218-steadfast-alchemical-eel-9fa2de@toolbx>
-References: <CAEbi=3dzixazPKUMWbwuPtSAixFkO+ZObS+g5G5ijiUjR0Gcgg@mail.gmail.com>
+	s=k20260515; t=1797638778;
+	bh=4Td521Q0bUuJQrfw/HSnj/ozFyhwzafFvpcm6NTGja0=;
+	h=Date:From:To:Subject:Reply-To;
+	b=DPvP9Xa5jmlB5GQc0+X39YoTF2wts3hUX51RR7YZosM2Qp9JdO9DoXhBxz1t8boF+
+	 BBipFbKI0Eux+4vh6PKUVQcB1/7dysxHO2dla0jkxTx4uNiyjzrDiE6xTt8MPmU7XW
+	 4TTS2WSCkfYtE31urgALRcfgrKSRpPFbEDpytoYndv74kG/GmYeFWjeKmV8dlDl5D3
+	 iiNqIbdVQJ7GGi1HMtUP3J8Ubr5uhkFYbsv1hkka2zQavKB/Lrq0x1Oa3DqtfueOA+
+	 uXotIjRwwQ2idkp6KZPcEWhVQOZc0ZVccq3/Cn+PM9nI6RCRcDNJZPXl+cjunGcOZs
+	 2gDEJXDAyTnNg==
+Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
+	id D3F63CE1207; Fri, 18 Dec 2026 16:06:17 -0800 (PST)
+Date: Fri, 18 Dec 2026 16:06:17 -0800
+From: "Paul E. McKenney" <paulmck@kernel.org>
+To: keys@linux.kernel.org
+Subject: Paul E. McKenney <paulmck@kernel.org>
+Message-ID: <84c3302e-10d2-498a-8925-6baf0e6b9dfd@paulmck-laptop>
+Reply-To: paulmck@kernel.org
 X-Mailing-List: keys@linux.kernel.org
 List-Id: <keys.linux.kernel.org>
 List-Post: <mailto:keys@linux.kernel.org>
@@ -58,29 +56,97 @@ List-Unsubscribe: <mailto:keys+unsubscribe@linux.kernel.org>
 List-Owner: <mailto:keys+owner@linux.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAEbi=3dzixazPKUMWbwuPtSAixFkO+ZObS+g5G5ijiUjR0Gcgg@mail.gmail.com>
 
-On Fri, Dec 18, 2026 at 10:36:38PM +0800, Greentime Hu wrote:
-> gpg --export --armor 9CF2385977E6DDDF4D8A10C00B134119D94797F5
+-----BEGIN PGP PUBLIC KEY BLOCK-----
 
-Thanks, Greentime! I've imported the updated key, but both of its
-subkeys are still bound with SHA-1, so kup uploads will still fail
-after the switch to sq:
-
-    [WEAK] Sub #1  SHA1                   0xF5611E2345A7C0ED
-    [WEAK] Sub #2  SHA1 (back-sig SHA1)   0x77C1D25D1BD89C44
-
-It looks like the subkey steps didn't make it into the key you
-exported. Could you run the script again on the machine that has your
-secret key, and run all the commands it prints, including the sq step?
-
-    python3 rebind-modern-hash.py \
-        --fpr 9CF2385977E6DDDF4D8A10C00B134119D94797F5
-
-Once --verify shows [ OK ] for everything, please send the key to
-keys@kernel.org again.
-
-Thanks,
--K
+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
+=pH0V
+-----END PGP PUBLIC KEY BLOCK-----
